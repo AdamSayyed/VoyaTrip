@@ -22,12 +22,15 @@ app.get('/health', (req, res) => {
 
 mongoose.connect(process.env.MONGODB_URI)
     .then(() => {
-        console.log('Connected to MongoDB');
-        app.listen(PORT, () => {
-            console.log(`Server running at http://localhost:${PORT}`);
+        console.log('Successfully connected to MongoDB');
+        app.listen(PORT, '0.0.0.0', () => {
+            console.log(`Server is live on port ${PORT}`);
         });
     })
     .catch(err => {
-        console.error('MongoDB connection error:', err.message);
+        console.error('CRITICAL ERROR: Could not connect to MongoDB Atlas.');
+        console.error('Error Details:', err.message);
+        console.error('Check if your MongoDB Atlas Network Access allows 0.0.0.0/0');
+        // We let it crash so Render logs it as a failure
         process.exit(1);
     });
