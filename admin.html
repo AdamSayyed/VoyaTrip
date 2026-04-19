@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin · Tripstart Requests</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-bg: #F5F0E8;
+            --color-primary: #2C2416;
+            --color-accent: #C4A882;
+            --color-muted: #8A7E6B;
+            --color-border: rgba(44, 36, 22, 0.08);
+            --color-card: rgba(255, 255, 255, 0.7);
+            --radius-md: 16px;
+            --shadow-sm: 0 1px 3px rgba(44, 36, 22, 0.06);
+            --shadow-md: 0 4px 20px rgba(44, 36, 22, 0.08);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background: var(--color-bg);
+            color: var(--color-primary);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .admin-header {
+            max-width: 1200px;
+            margin: 0 auto 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .admin-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            font-weight: 600;
+        }
+
+        .admin-header .badge {
+            font-size: 0.65rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            background: #EFE8D8;
+            color: var(--color-accent);
+            padding: 0.4rem 1rem;
+            border-radius: 100px;
+        }
+
+        .stats-row {
+            max-width: 1200px;
+            margin: 0 auto 2rem;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .stat-card {
+            background: var(--color-card);
+            backdrop-filter: blur(20px);
+            border: 0.5px solid var(--color-border);
+            border-radius: var(--radius-md);
+            padding: 1.25rem 1.5rem;
+            flex: 1;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .stat-card .label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--color-muted);
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-card .value {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            font-weight: 600;
+        }
+
+        .table-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--color-card);
+            backdrop-filter: blur(20px);
+            border: 0.5px solid var(--color-border);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: rgba(44, 36, 22, 0.03);
+        }
+
+        th {
+            font-size: 0.65rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--color-muted);
+            padding: 1rem 1.25rem;
+            text-align: left;
+            border-bottom: 0.5px solid var(--color-border);
+        }
+
+        td {
+            font-size: 0.85rem;
+            padding: 1rem 1.25rem;
+            border-bottom: 0.5px solid var(--color-border);
+            vertical-align: top;
+            line-height: 1.5;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background: rgba(196, 168, 130, 0.06);
+        }
+
+        .name-cell {
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .email-cell {
+            color: var(--color-muted);
+            font-size: 0.8rem;
+        }
+
+        .trait-tag {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            background: #EFE8D8;
+            color: var(--color-accent);
+            padding: 0.2rem 0.6rem;
+            border-radius: 100px;
+            margin: 0.15rem 0.15rem 0.15rem 0;
+        }
+
+        .date-cell {
+            color: var(--color-muted);
+            font-size: 0.75rem;
+            white-space: nowrap;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--color-muted);
+        }
+
+        .empty-state h2 {
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 0.5rem;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--color-muted);
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .table-container { animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+        .stat-card { animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+        .stat-card:nth-child(2) { animation-delay: 0.05s; animation-fill-mode: backwards; }
+        .stat-card:nth-child(3) { animation-delay: 0.1s; animation-fill-mode: backwards; }
+
+        @media (max-width: 768px) {
+            body { padding: 1rem; }
+            .stats-row { flex-direction: column; }
+            .table-container { border-radius: 12px; }
+            th, td { padding: 0.75rem 0.75rem; }
+            .admin-header { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="admin-header">
+        <h1>Tripstart Requests</h1>
+        <span class="badge" id="refreshBtn" style="cursor:pointer;" onclick="loadRequests()">↻ Refresh</span>
+    </header>
+
+    <div class="stats-row" id="statsRow">
+        <div class="stat-card">
+            <div class="label">Total Submissions</div>
+            <div class="value" id="statTotal">—</div>
+        </div>
+        <div class="stat-card">
+            <div class="label">Today</div>
+            <div class="value" id="statToday">—</div>
+        </div>
+        <div class="stat-card">
+            <div class="label">Most Common Budget</div>
+            <div class="value" id="statBudget" style="font-size:1rem;">—</div>
+        </div>
+    </div>
+
+    <div class="table-container" id="tableContainer">
+        <div class="loading">Loading submissions…</div>
+    </div>
+
+    <script>
+        const budgetLabels = {
+            u400: 'Under $400',
+            u700: '$400–700',
+            u1100: '$700–1,100',
+            u1800: '$1,100–1,800',
+            u3000: '$1,800–3,000',
+            any: 'No limit'
+        };
+
+        const rechargeLabels = {
+            relax: 'Relaxation',
+            explore: 'Explorer',
+            nature: 'Nature',
+            food: 'Foodie'
+        };
+
+        const weekendLabels = {
+            chill: 'Spa & Dining',
+            culture: 'Culture',
+            active: 'Adventure',
+            party: 'Nightlife'
+        };
+
+        async function loadRequests() {
+            try {
+                const res = await fetch('/api/requests');
+                const data = await res.json();
+                renderStats(data);
+                renderTable(data);
+            } catch (err) {
+                document.getElementById('tableContainer').innerHTML =
+                    '<div class="empty-state"><h2>Connection Error</h2><p>Could not reach the server.</p></div>';
+            }
+        }
+
+        function renderStats(data) {
+            document.getElementById('statTotal').textContent = data.length;
+
+            const today = new Date().toDateString();
+            const todayCount = data.filter(d => new Date(d.submittedAt).toDateString() === today).length;
+            document.getElementById('statToday').textContent = todayCount;
+
+            if (data.length > 0) {
+                const budgets = data.map(d => d.q7_budget).filter(Boolean);
+                const freq = {};
+                budgets.forEach(b => { freq[b] = (freq[b] || 0) + 1; });
+                const top = Object.entries(freq).sort((a, b) => b[1] - a[1])[0];
+                document.getElementById('statBudget').textContent = top ? (budgetLabels[top[0]] || top[0]) : '—';
+            }
+        }
+
+        function renderTable(data) {
+            if (data.length === 0) {
+                document.getElementById('tableContainer').innerHTML =
+                    '<div class="empty-state"><h2>No submissions yet</h2><p>Completed quizzes will appear here.</p></div>';
+                return;
+            }
+
+            let html = `<table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Contact</th>
+                        <th>Travel Style</th>
+                        <th>Budget</th>
+                        <th>Location</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>`;
+
+            data.forEach(r => {
+                const tags = [];
+                if (r.q1_recharge) tags.push(rechargeLabels[r.q1_recharge] || r.q1_recharge);
+                if (r.q6_weekend) tags.push(weekendLabels[r.q6_weekend] || r.q6_weekend);
+                if (r.q5_dietary && r.q5_dietary.length > 0) {
+                    r.q5_dietary.forEach(d => tags.push(d));
+                }
+
+                const tagsHtml = tags.map(t => `<span class="trait-tag">${t}</span>`).join('');
+                const date = new Date(r.submittedAt);
+                const dateStr = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+                const timeStr = date.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+
+                html += `<tr>
+                    <td class="name-cell">${r.firstName} ${r.lastName}</td>
+                    <td>
+                        <div class="email-cell">${r.email}</div>
+                        ${r.phone ? '<div class="email-cell">' + r.phone + '</div>' : ''}
+                    </td>
+                    <td>${tagsHtml || '—'}</td>
+                    <td><span class="trait-tag">${budgetLabels[r.q7_budget] || '—'}</span></td>
+                    <td>
+                        ${r.homeCity ? '<div>' + r.homeCity + '</div>' : ''}
+                        ${r.dreamDestination ? '<div class="email-cell">→ ' + r.dreamDestination + '</div>' : ''}
+                    </td>
+                    <td class="date-cell">${dateStr}<br>${timeStr}</td>
+                </tr>`;
+            });
+
+            html += '</tbody></table>';
+            document.getElementById('tableContainer').innerHTML = html;
+        }
+
+        loadRequests();
+    </script>
+</body>
+</html>
