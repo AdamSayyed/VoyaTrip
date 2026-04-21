@@ -59,7 +59,8 @@
         .stats-row {
             max-width: 1200px;
             margin: 0 auto 2rem;
-            display: flex;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
             gap: 1rem;
         }
 
@@ -69,7 +70,6 @@
             border: 0.5px solid var(--color-border);
             border-radius: var(--radius-md);
             padding: 1.25rem 1.5rem;
-            flex: 1;
             box-shadow: var(--shadow-sm);
         }
 
@@ -87,61 +87,66 @@
             font-weight: 600;
         }
 
-        .table-container {
+        .cards-container {
             max-width: 1200px;
             margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .request-card {
             background: var(--color-card);
             backdrop-filter: blur(20px);
             border: 0.5px solid var(--color-border);
             border-radius: var(--radius-md);
-            box-shadow: var(--shadow-md);
+            box-shadow: var(--shadow-sm);
             overflow: hidden;
+            cursor: pointer;
+            transition: box-shadow 0.3s ease, transform 0.3s ease;
         }
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
+        .request-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
         }
 
-        thead {
-            background: rgba(44, 36, 22, 0.03);
-        }
-
-        th {
-            font-size: 0.65rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            color: var(--color-muted);
-            padding: 1rem 1.25rem;
-            text-align: left;
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.25rem 1.5rem;
             border-bottom: 0.5px solid var(--color-border);
         }
 
-        td {
-            font-size: 0.85rem;
-            padding: 1rem 1.25rem;
-            border-bottom: 0.5px solid var(--color-border);
-            vertical-align: top;
-            line-height: 1.5;
+        .card-header-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
         }
 
-        tr:last-child td {
-            border-bottom: none;
-        }
-
-        tr:hover td {
-            background: rgba(196, 168, 130, 0.06);
-        }
-
-        .name-cell {
+        .card-name {
             font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .card-email {
+            color: var(--color-muted);
+            font-size: 0.8rem;
+        }
+
+        .card-date {
+            color: var(--color-muted);
+            font-size: 0.75rem;
+            text-align: right;
             white-space: nowrap;
         }
 
-        .email-cell {
-            color: var(--color-muted);
-            font-size: 0.8rem;
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+            padding: 1rem 1.5rem;
         }
 
         .trait-tag {
@@ -152,13 +157,62 @@
             color: var(--color-accent);
             padding: 0.2rem 0.6rem;
             border-radius: 100px;
-            margin: 0.15rem 0.15rem 0.15rem 0;
         }
 
-        .date-cell {
+        .trait-tag.section {
+            background: var(--color-primary);
+            color: var(--color-bg);
+        }
+
+        .card-details {
+            display: none;
+            padding: 0 1.5rem 1.25rem;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .card-details.open {
+            display: block;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .detail-section {
+            margin-bottom: 1rem;
+        }
+
+        .detail-section-title {
+            font-size: 0.65rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--color-accent);
+            margin-bottom: 0.5rem;
+            padding-bottom: 0.35rem;
+            border-bottom: 0.5px solid var(--color-border);
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 0.35rem 0;
+            font-size: 0.8rem;
+        }
+
+        .detail-label {
             color: var(--color-muted);
-            font-size: 0.75rem;
-            white-space: nowrap;
+            font-weight: 400;
+            min-width: 120px;
+        }
+
+        .detail-value {
+            text-align: right;
+            font-weight: 600;
+            word-break: break-word;
         }
 
         .empty-state {
@@ -183,16 +237,21 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        .table-container { animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .request-card { animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
         .stat-card { animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
         .stat-card:nth-child(2) { animation-delay: 0.05s; animation-fill-mode: backwards; }
         .stat-card:nth-child(3) { animation-delay: 0.1s; animation-fill-mode: backwards; }
+        .stat-card:nth-child(4) { animation-delay: 0.15s; animation-fill-mode: backwards; }
 
         @media (max-width: 768px) {
             body { padding: 1rem; }
-            .stats-row { flex-direction: column; }
-            .table-container { border-radius: 12px; }
-            th, td { padding: 0.75rem 0.75rem; }
+            .stats-row { grid-template-columns: 1fr 1fr; }
+            .detail-grid { grid-template-columns: 1fr; }
             .admin-header { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
         }
     </style>
@@ -217,9 +276,13 @@
             <div class="label">Most Common Budget</div>
             <div class="value" id="statBudget" style="font-size:1rem;">—</div>
         </div>
+        <div class="stat-card">
+            <div class="label">Most Common Group</div>
+            <div class="value" id="statGroup" style="font-size:1rem;">—</div>
+        </div>
     </div>
 
-    <div class="table-container" id="tableContainer">
+    <div class="cards-container" id="cardsContainer">
         <div class="loading">Loading submissions…</div>
     </div>
 
@@ -247,14 +310,81 @@
             party: 'Nightlife'
         };
 
+        const flightLabels = {
+            direct_only: 'Direct only',
+            one_layover: '1 layover OK',
+            layovers_ok: 'Layovers fine',
+            cheapest: 'Cheapest option'
+        };
+
+        const tripLengthLabels = {
+            weekend: 'Weekend (2–3d)',
+            short: 'Short (4–5d)',
+            week: 'Full week (6–8d)',
+            extended: 'Extended (9+d)',
+            unsure: 'Not sure'
+        };
+
+        const groupLabels = {
+            solo: 'Solo',
+            couple: 'Couple',
+            girls: 'Girls trip',
+            friends: 'Friend group',
+            family: 'Family',
+            work: 'Work/Team',
+            other: 'Other'
+        };
+
+        const secrecyLabels = {
+            total_surprise: 'Total surprise',
+            i_know: 'I know only',
+            some_know: 'Tiered info',
+            all_know: 'All know destination'
+        };
+
+        const weatherLabels = {
+            warm_sunny: 'Warm & sunny',
+            cool_crisp: 'Cool & crisp',
+            all_seasons: 'All seasons',
+            no_cold: 'No cold ever',
+            packed_already: 'Season-specific'
+        };
+
+        const passportLabels = {
+            valid_6mo: 'Valid 6+ months',
+            expires_soon: 'Expires soon',
+            us_only: 'US only',
+            visa_restrictions: 'Visa restrictions'
+        };
+
+        const pointsLabels = {
+            yes_share: 'Willing to share',
+            have_no_use: 'Has but won\'t use',
+            no_points: 'No points',
+            not_comfortable: 'Not sharing'
+        };
+
+        const cameraLabels = {
+            yes: 'Yes',
+            no: 'No thanks',
+            cost: 'Wants pricing'
+        };
+
+        const dateLabels = {
+            set: 'Dates set',
+            flexible: 'Flexible',
+            group_help: 'Needs group coordination',
+            no_idea: 'No idea yet'
+        };
+
         async function loadRequests() {
             try {
                 const res = await fetch('/api/requests');
                 const data = await res.json();
                 renderStats(data);
-                renderTable(data);
+                renderCards(data);
             } catch (err) {
-                document.getElementById('tableContainer').innerHTML =
+                document.getElementById('cardsContainer').innerHTML =
                     '<div class="empty-state"><h2>Connection Error</h2><p>Could not reach the server.</p></div>';
             }
         }
@@ -268,64 +398,120 @@
 
             if (data.length > 0) {
                 const budgets = data.map(d => d.q7_budget).filter(Boolean);
-                const freq = {};
-                budgets.forEach(b => { freq[b] = (freq[b] || 0) + 1; });
-                const top = Object.entries(freq).sort((a, b) => b[1] - a[1])[0];
-                document.getElementById('statBudget').textContent = top ? (budgetLabels[top[0]] || top[0]) : '—';
+                const budgetFreq = {};
+                budgets.forEach(b => { budgetFreq[b] = (budgetFreq[b] || 0) + 1; });
+                const topBudget = Object.entries(budgetFreq).sort((a, b) => b[1] - a[1])[0];
+                document.getElementById('statBudget').textContent = topBudget ? (budgetLabels[topBudget[0]] || topBudget[0]) : '—';
+
+                const groups = data.map(d => d.q_groupType).filter(Boolean);
+                const groupFreq = {};
+                groups.forEach(g => { groupFreq[g] = (groupFreq[g] || 0) + 1; });
+                const topGroup = Object.entries(groupFreq).sort((a, b) => b[1] - a[1])[0];
+                document.getElementById('statGroup').textContent = topGroup ? (groupLabels[topGroup[0]] || topGroup[0]) : '—';
             }
         }
 
-        function renderTable(data) {
+        function renderCards(data) {
             if (data.length === 0) {
-                document.getElementById('tableContainer').innerHTML =
+                document.getElementById('cardsContainer').innerHTML =
                     '<div class="empty-state"><h2>No submissions yet</h2><p>Completed quizzes will appear here.</p></div>';
                 return;
             }
 
-            let html = `<table>
-                <thead>
-                    <tr>
-                        <th>Name</th>
-                        <th>Contact</th>
-                        <th>Travel Style</th>
-                        <th>Budget</th>
-                        <th>Location</th>
-                        <th>Date</th>
-                    </tr>
-                </thead>
-                <tbody>`;
+            let html = '';
 
-            data.forEach(r => {
+            data.forEach((r, idx) => {
                 const tags = [];
                 if (r.q1_recharge) tags.push(rechargeLabels[r.q1_recharge] || r.q1_recharge);
                 if (r.q6_weekend) tags.push(weekendLabels[r.q6_weekend] || r.q6_weekend);
-                if (r.q5_dietary && r.q5_dietary.length > 0) {
-                    r.q5_dietary.forEach(d => tags.push(d));
-                }
+                if (r.q_groupType) tags.push(groupLabels[r.q_groupType] || r.q_groupType);
+                if (r.q_weather) tags.push(weatherLabels[r.q_weather] || r.q_weather);
+                if (r.q7_budget) tags.push(budgetLabels[r.q7_budget] || r.q7_budget);
+                if (r.q_tripLength) tags.push(tripLengthLabels[r.q_tripLength] || r.q_tripLength);
 
-                const tagsHtml = tags.map(t => `<span class="trait-tag">${t}</span>`).join('');
                 const date = new Date(r.submittedAt);
                 const dateStr = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
                 const timeStr = date.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
 
-                html += `<tr>
-                    <td class="name-cell">${r.firstName} ${r.lastName}</td>
-                    <td>
-                        <div class="email-cell">${r.email}</div>
-                        ${r.phone ? '<div class="email-cell">' + r.phone + '</div>' : ''}
-                    </td>
-                    <td>${tagsHtml || '—'}</td>
-                    <td><span class="trait-tag">${budgetLabels[r.q7_budget] || '—'}</span></td>
-                    <td>
-                        ${r.homeCity ? '<div>' + r.homeCity + '</div>' : ''}
-                        ${r.dreamDestination ? '<div class="email-cell">→ ' + r.dreamDestination + '</div>' : ''}
-                    </td>
-                    <td class="date-cell">${dateStr}<br>${timeStr}</td>
-                </tr>`;
+                html += `<div class="request-card" onclick="toggleCard(${idx})">
+                    <div class="card-header">
+                        <div class="card-header-left">
+                            <div>
+                                <div class="card-name">${r.firstName} ${r.lastName}</div>
+                                <div class="card-email">${r.email}${r.phone ? ' · ' + r.phone : ''}</div>
+                            </div>
+                        </div>
+                        <div class="card-date">${dateStr}<br>${timeStr}</div>
+                    </div>
+                    <div class="card-tags">
+                        ${tags.map(t => '<span class="trait-tag">' + t + '</span>').join('')}
+                    </div>
+                    <div class="card-details" id="details-${idx}">
+                        <div class="detail-grid">
+                            <div>
+                                <div class="detail-section">
+                                    <div class="detail-section-title">Personality</div>
+                                    ${detailRow('Recharge', rechargeLabels[r.q1_recharge])}
+                                    ${detailRow('Friday night', r.q2_friday)}
+                                    ${detailRow('Dealbreaker', r.q3_dealbreaker)}
+                                    ${detailRow('Surprises', r.q4_surprises)}
+                                    ${detailRow('Weekend', weekendLabels[r.q6_weekend])}
+                                    ${detailRow('Dietary', r.q5_dietary && r.q5_dietary.length ? r.q5_dietary.join(', ') : null)}
+                                </div>
+                                <div class="detail-section">
+                                    <div class="detail-section-title">Logistics</div>
+                                    ${detailRow('Flight pref', flightLabels[r.q_flight])}
+                                    ${detailRow('Max flight hrs', r.q_flightMaxHours)}
+                                    ${detailRow('Trip length', tripLengthLabels[r.q_tripLength])}
+                                    ${detailRow('Dates', dateLabels[r.q_dates])}
+                                    ${detailRow('Date window', r.q_dateWindow)}
+                                    ${detailRow('Home zip', r.q_homeZip)}
+                                    ${detailRow('Passport', passportLabels[r.q_passport])}
+                                    ${detailRow('Country limits', r.q_countryRestrictions)}
+                                    ${detailRow('Vaccinations', r.q_vaccinations)}
+                                </div>
+                            </div>
+                            <div>
+                                <div class="detail-section">
+                                    <div class="detail-section-title">Group & Secrecy</div>
+                                    ${detailRow('Group type', groupLabels[r.q_groupType])}
+                                    ${detailRow('Children', r.q_children)}
+                                    ${detailRow('Secrecy', secrecyLabels[r.q_secrecy])}
+                                    ${detailRow('Secrecy notes', r.q_secrecyNotes)}
+                                    ${detailRow('Camera', cameraLabels[r.q_camera])}
+                                </div>
+                                <div class="detail-section">
+                                    <div class="detail-section-title">Budget & Perks</div>
+                                    ${detailRow('Budget', budgetLabels[r.q7_budget])}
+                                    ${detailRow('Points', pointsLabels[r.q_points])}
+                                    ${detailRow('Points detail', r.q_pointsDetails)}
+                                    ${detailRow('Airline', r.q_preferredAirline)}
+                                    ${detailRow('Amenities', r.q_airlineAmenities && r.q_airlineAmenities.length ? r.q_airlineAmenities.join(', ') : null)}
+                                </div>
+                                <div class="detail-section">
+                                    <div class="detail-section-title">Location & Weather</div>
+                                    ${detailRow('Home city', r.homeCity)}
+                                    ${detailRow('Dream dest.', r.dreamDestination)}
+                                    ${detailRow('Loved places', r.lovedPlaces)}
+                                    ${detailRow('Weather', weatherLabels[r.q_weather])}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
             });
 
-            html += '</tbody></table>';
-            document.getElementById('tableContainer').innerHTML = html;
+            document.getElementById('cardsContainer').innerHTML = html;
+        }
+
+        function detailRow(label, value) {
+            if (!value) return '';
+            return '<div class="detail-row"><span class="detail-label">' + label + '</span><span class="detail-value">' + value + '</span></div>';
+        }
+
+        function toggleCard(idx) {
+            const el = document.getElementById('details-' + idx);
+            if (el) el.classList.toggle('open');
         }
 
         loadRequests();

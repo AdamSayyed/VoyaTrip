@@ -24,7 +24,32 @@ router.post('/', async (req, res) => {
             q7_budget:        body.q7 || '',
             homeCity:         body.home || '',
             dreamDestination: body.dream || '',
-            lovedPlaces:      body.loved || ''
+            lovedPlaces:      body.loved || '',
+
+            q_flight:            body.q_flight || '',
+            q_flightMaxHours:    body.q_flightMaxHours || '',
+            q_tripLength:        body.q_tripLength || '',
+            q_dates:             body.q_dates || '',
+            q_dateWindow:        body.q_dateWindow || '',
+            q_location:          body.q_location || '',
+            q_homeZip:           body.q_homeZip || '',
+            q_passport:          body.q_passport || '',
+            q_countryRestrictions: body.q_countryRestrictions || '',
+            q_vaccinations:      body.q_vaccinations || '',
+
+            q_groupType:         body.q_groupType || '',
+            q_children:          body.q_children || '',
+
+            q_secrecy:           body.q_secrecy || '',
+            q_secrecyNotes:      body.q_secrecyNotes || '',
+            q_camera:            body.q_camera || '',
+
+            q_points:            body.q_points || '',
+            q_pointsDetails:     body.q_pointsDetails || '',
+            q_preferredAirline:  body.q_preferredAirline || '',
+            q_airlineAmenities:  body.q_airlineAmenities || [],
+
+            q_weather:           body.q_weather || ''
         });
 
         const saved = await doc.save();

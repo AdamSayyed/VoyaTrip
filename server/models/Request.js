@@ -18,6 +18,31 @@ const requestSchema = new mongoose.Schema({
     dreamDestination: { type: String, trim: true },
     lovedPlaces:      { type: String, trim: true },
 
+    q_flight:            { type: String },
+    q_flightMaxHours:    { type: String, trim: true },
+    q_tripLength:        { type: String },
+    q_dates:             { type: String },
+    q_dateWindow:        { type: String, trim: true },
+    q_location:          { type: String },
+    q_homeZip:           { type: String, trim: true },
+    q_passport:          { type: String },
+    q_countryRestrictions: { type: String, trim: true },
+    q_vaccinations:      { type: String },
+
+    q_groupType:         { type: String },
+    q_children:          { type: String, trim: true },
+
+    q_secrecy:           { type: String },
+    q_secrecyNotes:      { type: String, trim: true },
+    q_camera:            { type: String },
+
+    q_points:            { type: String },
+    q_pointsDetails:     { type: String, trim: true },
+    q_preferredAirline:  { type: String, trim: true },
+    q_airlineAmenities:  { type: [String], default: [] },
+
+    q_weather:           { type: String },
+
     submittedAt: { type: Date, default: Date.now }
 });
 
